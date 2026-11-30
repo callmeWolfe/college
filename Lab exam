@@ -283,7 +283,7 @@ mysqli_close($conn);
 </body>
 </html>
 
-p5 registration form with js validation
+p6 registration form with js validation
 code :
 index.html
 <html>
