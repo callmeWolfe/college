@@ -1,0 +1,377 @@
+P1 book information
+code:
+CREATE DATABASE books;
+USE books;
+CREATE TABLE details (
+Book_Id VARCHAR(20) PRIMARY KEY, -- Accession number
+Title VARCHAR(100),
+Author VARCHAR(100),
+Edition VARCHAR(20),
+Publisher VARCHAR(100)
+);
+index.html
+
+<html>
+<head><title>Book</title></head>
+<body>
+<center>
+<h3>Enter book details</h3>
+<table>
+<form name="bookform" action="details.php" method="post">
+<tr><td>Accession No :</td><td><input type="text" name="bookid"></td></tr>
+<tr><td>Title :</td><td><input type="text" name="title"></td></tr>
+<tr><td>Author :</td><td><input type="text" name="author"></td></tr>
+<tr><td>Edition :</td><td><input type="text" name="edition"></td></tr>
+<tr><td>Publisher :</td><td><input type="text" name="publisher"></td></tr>
+<tr><th colspan=2><input type="submit" name="submit" value="Submit"></th></tr>
+</form>
+</table>
+<h3>Search Book</h3>
+<form name="search_form" action="details.php" method="post">
+Title: <input type="text" name="title">
+<input type="submit" name="search" value="Search">
+</form>
+</center>
+</body>
+</html>
+details.php
+
+<html>
+<body>
+<center>
+<h1>Book Details</h1>
+<table border="1">
+<tr>
+<th>Book Id</th><th>Title</th><th>Author</th><th>Edition</th><th>Publisher</th>
+</tr>
+<?php
+$conn = mysqli_connect("localhost", "root", "", "books");
+if (!$conn) {
+die("Connection failed: " . mysqli_connect_error());
+}
+if (isset($_POST['submit'])) { // store a new book
+$bookid = $_POST['bookid'];
+$title = $_POST['title'];
+$author = $_POST['author'];
+$edition = $_POST['edition'];
+$publisher = $_POST['publisher'];
+$sql = "INSERT INTO details VALUES('$bookid','$title','$author','$edition','$publisher')";
+if (mysqli_query($conn, $sql)) {
+echo "<br>New record created successfully";
+} else {
+echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+}
+}
+if (isset($_POST['search'])) { // search by title
+$title = mysqli_real_escape_string($conn, $_POST['title']);
+$sql = "SELECT * FROM details WHERE Title LIKE '%$title%'";
+} else { // show all books
+$sql = "SELECT * FROM details";
+}
+$res = mysqli_query($conn, $sql);
+if (mysqli_num_rows($res) == 0) {
+echo "<tr><td colspan='5'>No records found!</td></tr>";
+} else {
+while ($row = mysqli_fetch_assoc($res)) {
+echo "<tr>";
+echo "<td>" . $row["Book_Id"] . "</td>";
+echo "<td>" . $row["Title"] . "</td>";
+echo "<td>" . $row["Author"] . "</td>";
+echo "<td>" . $row["Edition"] . "</td>";
+echo "<td>" . $row["Publisher"] . "</td>";
+echo "</tr>";
+}
+}
+mysqli_close($conn);
+?>
+</table>
+</center>
+</body>
+</html>
+
+P2-online exam using js
+code:
+exam.html
+
+<html>
+<head><title>Online Exam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Web Online Exam</h1>
+<div class="container">
+<p>Q1. What is the Full Form of HTML</p><hr>
+<input type="radio" name="q1">Hyperlink and Text Markup Language<br>
+<input type="radio" name="q1">Hyper Tool Markup Language<br>
+<input type="radio" name="q1">High Text Markup Language<br>
+<input type="radio" name="q1" id="correct1">Hyper Text Markup Language<br><br>
+<input type="button" class="next" value="NEXT" onclick="nex(1)">
+</div>
+<div class="container">
+<p>Q2. Who is making the Web Standards?</p><hr>
+<input type="radio" name="q2">Mozilla<br>
+<input type="radio" name="q2">Google<br>
+<input type="radio" name="q2" id="correct2">The World Wide Web Consortium<br>
+<input type="radio" name="q2">Microsoft<br><br>
+<input type="button" class="next" value="NEXT" onclick="nex(2)">
+</div>
+<div class="container">
+<p>Q3. What is the correct HTML element for inserting a line break?</p><hr>
+<input type="radio" name="q3" id="correct3">br<br>
+<input type="radio" name="q3">lb<br>
+<input type="radio" name="q3">break<br>
+<input type="radio" name="q3">\n<br><br>
+<input type="button" class="next" value="NEXT" onclick="nex(3)">
+</div>
+<div class="container">
+<p>Q4. How can you make a numbered list?</p><hr>
+<input type="radio" name="q4">ul<br>
+<input type="radio" name="q4" id="correct4">ol<br>
+<input type="radio" name="q4">nl<br>
+<input type="radio" name="q4">list<br><br>
+<input type="button" class="submit" value="Submit Quiz" onclick="result()">
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+
+script.js
+
+document.getElementsByClassName('container')[0].style.display = 'block';
+function nex(id) {
+document.getElementsByClassName('container')[id - 1].style.display = 'none';
+document.getElementsByClassName('container')[id].style.display = 'block';
+}
+function result() {
+var score = 0;
+for (var i = 1; i <= 4; i++) {
+if (document.getElementById('correct' + i).checked)
+score++;
+}
+alert("Your score is: " + score);
+}
+
+style.css
+
+.container {
+border: 3px solid #CB9DF0;
+border-radius: 10px;
+width: 60%;
+padding: 20px;
+display: none;
+margin-left: 20%;
+}
+.next, .submit {
+background-color: #CB9DF0;
+border: none;
+color: white;
+padding: 15px 32px;
+text-align: center;
+text-decoration: none;
+display: inline-block;
+font-size: 16px;
+}
+h1 { color: #CB9DF0; text-align: center; }
+
+p3 image and text change on mouse over
+code:
+image.html
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image</title>
+<style>
+.row { width: 100%; height: 100%; }
+.content {
+box-shadow: 0 4px 10px 0 rgba(0,0,0,0.2), 0 4px 20px 0 rgba(0,0,0,0.19);
+margin: 4em;
+height: calc(100% - 8em);
+}
+img { background-repeat: no-repeat; width: 100%; height: 50%; }
+#heading1, #heading2 { text-align: center; display: block; }
+#heading2 { display: none; }
+</style>
+</head>
+<body>
+<div class="row">
+<div class="content" id="content">
+<img src="images/back (2).png" id="image"><br><br>
+<div class="data">
+<h1 id="heading1">Hover mouse here.....</h1>
+<h1 id="heading2">hi hallo world.....</h1>
+</div>
+</div>
+</div>
+<script>
+document.getElementById("content").addEventListener("mouseover", change1);
+document.getElementById("content").addEventListener("mouseout", change2);
+function change1() {
+document.getElementById('image').src = "images/back (1).png";
+document.getElementById('heading1').style.display = "none";
+document.getElementById('heading2').style.display = "block";
+}
+function change2() {
+document.getElementById('image').src = "images/back (2).png";
+document.getElementById('heading1').style.display = "block";
+document.getElementById('heading2').style.display = "none";
+}
+</script>
+</body>
+</html>
+
+p5 retrieve data from database (php)
+code : 
+SQL
+
+CREATE DATABASE college1;
+USE college1;
+CREATE TABLE student (
+roll_no INT PRIMARY KEY,
+name VARCHAR(50),
+ds INT,
+ase INT,
+dfca INT,
+mfc INT
+);
+INSERT INTO student VALUES (1,'Thomas',45,40,42,38), (2,'Vishnu',48,44,46,41);
+marks.php
+<html>
+<head>
+<title>Mark Details</title>
+<style>
+</style>
+</head>
+<body>
+<h1>Mark Details</h1>
+<?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "college1";
+table, th, td { border: 3px solid black; border-collapse: collapse; }
+th, td { padding: 6px 10px; text-align: center; }
+$conn = mysqli_connect($servername, $username, $password, $dbname);
+if (!$conn) {
+die("Connection failed: " . mysqli_connect_error());
+}
+$sql = "SELECT * FROM student";
+$res = mysqli_query($conn, $sql);
+echo '<table style="width:50%">
+<tr>
+<th>Roll No</th>
+<th>Student Name</th>
+<th>DS Mark</th>
+<th>ASE Mark</th>
+<th>DFCA Mark</th>
+<th>MFC Mark</th>
+</tr>';
+while ($row = mysqli_fetch_assoc($res)) {
+echo '<tr>
+<td>' . $row["roll_no"] . '</td>
+<td>' . $row["name"] . '</td>
+<td>' . $row["ds"] . '</td>
+<td>' . $row["ase"] . '</td>
+<td>' . $row["dfca"] . '</td>
+<td>' . $row["mfc"] . '</td>
+</tr>';
+}
+echo '</table>';
+mysqli_close($conn);
+?>
+</body>
+</html>
+
+p5 registration form with js validation
+code :
+index.html
+<html>
+<head>
+<title>Form validation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>Registration Form</h2>
+<form id="registrationForm" onsubmit="return validateForm()">
+<label for="fullname">Full Name:</label>
+<input type="text" id="fullname" name="fullname">
+<span id="nameError" class="error"></span>
+<label for="email">Email:</label>
+<input type="email" id="email" name="email">
+<span id="emailError" class="error"></span>
+<label for="password">Password:</label>
+<input type="password" id="password" name="password">
+<span id="passwordError" class="error"></span>
+<label for="phone">Phone Number:</label>
+<input type="tel" id="phone" name="phone">
+<span id="phoneError" class="error"></span>
+<button type="submit">Register</button>
+</form>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
+script.js
+function validateForm() {
+let isValid = true;
+document.getElementById("nameError").textContent = "";
+document.getElementById("emailError").textContent = "";
+document.getElementById("passwordError").textContent = "";
+document.getElementById("phoneError").textContent = "";
+const name = document.getElementById("fullname").value;
+const email = document.getElementById("email").value;
+const password = document.getElementById("password").value;
+const phone = document.getElementById("phone").value;
+if (name === "") {
+document.getElementById("nameError").textContent = "Full name is required.";
+isValid = false;
+}
+const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+if (email === "") {
+document.getElementById("emailError").textContent = "Email is required.";
+isValid = false;
+} else if (!emailPattern.test(email)) {
+document.getElementById("emailError").textContent =
+"Please enter a valid email address.";
+isValid = false;
+}
+if (password === "") {
+document.getElementById("passwordError").textContent = "Password is required.";
+isValid = false;
+} else if (password.length < 6) {
+document.getElementById("passwordError").textContent =
+"Password must be at least 6 characters long.";
+isValid = false;
+}
+const phonePattern = /^\d{10}$/;
+if (phone === "") {
+document.getElementById("phoneError").textContent = "Phone number is required.";
+isValid = false;
+} else if (!phonePattern.test(phone)) {
+document.getElementById("phoneError").textContent =
+"Please enter a valid 10-digit phone number.";
+isValid = false;
+}
+return isValid;
+}
+style.css
+body { font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0; }
+.container {
+max-width: 500px; margin: 50px auto; padding: 20px;
+background-color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-radius: 8px;
+}
+h2 { text-align: center; margin-bottom: 20px; }
+label { font-size: 14px; color: #333; display: block; margin: 10px 0 5px; }
+input[type="text"], input[type="email"], input[type="password"], input[type="tel"] {
+width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px;
+}
+button {
+.error { color: red; font-size: 12px; }
+width: 100%; padding: 10px; background-color: #257180; color: white;
+border: none; border-radius: 4px; cursor: pointer;
+}
+button:hover { background-color: #004452; }
+
+
